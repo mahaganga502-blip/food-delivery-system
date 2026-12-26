@@ -1,0 +1,91 @@
+menu = {
+    1: ("Pizza", 150),
+    2: ("Burger", 100),
+    3: ("Biryani", 180),
+    4: ("Sandwich", 80),
+    5: ("Juice", 50)
+}
+
+cart = []
+
+while True:
+    print("\n--- FOOD DELIVERY APP ---")
+    print("1. View Food Menu")
+    print("2. Order Food")
+    print("3. View Bill")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        print("\nAvailable Food Items:")
+        for key, item in menu.items():
+            print(key, item[0], "- Rs.", item[1])
+
+    elif choice == "2":
+        item_no = int(input("Enter food item number: "))
+
+        if item_no in menu:
+            cart.append(menu[item_no])
+            print(menu[item_no][0], "added to cart!")
+        else:
+            print("Invalid food item!")
+
+    elif choice == "3":
+        total = sum(item[1] for item in cart)
+
+        print("\n--- YOUR BILL ---")
+        for item in cart:
+            print(item[0], "- Rs.", item[1])
+
+        print("Total Amount: Rs.", total)
+
+    elif choice == "4":
+        print("Thank you for ordering!")
+        break
+
+    else:
+        print("Invalid choice! Try again.")
+
+OUTPUT:
+--- FOOD DELIVERY APP ---
+1. View Food Menu
+2. Order Food
+3. View Bill
+4. Exit
+Enter your choice: 1
+
+Available Food Items:
+1 Pizza - Rs. 150
+2 Burger - Rs. 100
+3 Biryani - Rs. 180
+4 Sandwich - Rs. 80
+5 Juice - Rs. 50
+
+--- FOOD DELIVERY APP ---
+1. View Food Menu
+2. Order Food
+3. View Bill
+4. Exit
+Enter your choice: 2
+Enter food item number: 1
+Pizza added to cart!
+
+--- FOOD DELIVERY APP ---
+1. View Food Menu
+2. Order Food
+3. View Bill
+4. Exit
+Enter your choice: 3
+
+--- YOUR BILL ---
+Pizza - Rs. 150
+Total Amount: Rs. 150
+
+--- FOOD DELIVERY APP ---
+1. View Food Menu
+2. Order Food
+3. View Bill
+4. Exit
+Enter your choice: 4
+Thank you for ordering!
